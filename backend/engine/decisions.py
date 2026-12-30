@@ -33,3 +33,17 @@ def get_effect(decision: Decision, year: int) -> Effect:
     if decision.type not in DECISION_REGISTRY:
         raise ValueError(f"Unknown decision type: {decision.type}")
     return DECISION_REGISTRY[decision.type](decision, year)
+
+@register("expand")
+def expand_effect(decision: Decision, year: int) -> Effect:
+    if year < decision.year:
+        return Effect()
+
+    p = decision.params
+    years_since_start = year - decision.year
+    growth = p.get("revenue_growth", 0.0)
+
+    extra_revenue = p["additional_revenue"] * (1 + growth) ** years_since_start
+    cash = -p["initial_investment"] if year == decision.year else 0.0
+
+    return Effect(revenue=extra_revenue, expenses=p["annual_cost"], cash=cash)
