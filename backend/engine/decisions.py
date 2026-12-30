@@ -47,3 +47,20 @@ def expand_effect(decision: Decision, year: int) -> Effect:
     cash = -p["initial_investment"] if year == decision.year else 0.0
 
     return Effect(revenue=extra_revenue, expenses=p["annual_cost"], cash=cash)
+
+@register("marketing")
+def marketing_effect(decision: Decision, year: int) -> Effect:
+    if year < decision.year:
+        return Effect()
+
+    p = decision.params
+    years_since_start = year - decision.year
+
+    duration = p.get("duration_years")
+    if duration is not None and years_since_start >= duration:
+        return Effect()
+
+    growth = p.get("revenue_growth", 0.0)
+    extra_revenue = p["additional_revenue"] * (1 + growth) ** years_since_start
+
+    return Effect(revenue=extra_revenue, expenses=p["annual_spend"])
