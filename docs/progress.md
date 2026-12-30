@@ -20,3 +20,7 @@
 - Added Decision and Effect dataclasses and a decision registry.
 - Decisions are immutable data; each type is one registered function.
 - Next: session 8, expand-business decision with hand-calculated tests.
+
+## Session 8
+- Added the expand-business decision with tests checked against hand calculations.
+- Next: session 9, marketing decision.
