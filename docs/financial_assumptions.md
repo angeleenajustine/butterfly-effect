@@ -5,3 +5,9 @@ Cash is allowed to go negative. The model does not simulate insolvency or automa
 - From the start year on, the decision adds extra revenue and a flat annual operating cost.
 - Extra revenue grows by `revenue_growth` each year after the start year (default 0%). Operating cost does not grow.
 - No tax or depreciation is modelled. Missing parameters raise an error; input validation comes in Phase 6.
+
+## Marketing decision
+- Adds a fixed annual spend (an expense, reducing profit) and extra revenue from the start year.
+- Extra revenue grows by `revenue_growth` each year after the start year (default 0%). Spend does not grow.
+- An optional `duration_years` limits the campaign: with a duration of N it applies for N years starting in the start year. Without one it runs to the end of the forecast.
+- The uplift is a fixed dollar amount, not a percentage of baseline revenue. Percentage-based uplift is planned for a later version.
