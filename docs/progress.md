@@ -24,3 +24,8 @@
 ## Session 8
 - Added the expand-business decision with tests checked against hand calculations.
 - Next: session 9, marketing decision.
+
+## Session 9
+- Added the marketing decision with a duration limit, tested against hand calculations.
+- Marketing uplift is a fixed dollar amount for now; percentage uplift logged as a future issue.
+- Next: session 10, loan decision.
