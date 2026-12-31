@@ -11,3 +11,10 @@ Cash is allowed to go negative. The model does not simulate insolvency or automa
 - Extra revenue grows by `revenue_growth` each year after the start year (default 0%). Spend does not grow.
 - An optional `duration_years` limits the campaign: with a duration of N it applies for N years starting in the start year. Without one it runs to the end of the forecast.
 - The uplift is a fixed dollar amount, not a percentage of baseline revenue. Percentage-based uplift is planned for a later version.
+
+## Loan decision
+- The principal is received as cash in the start year and added to debt.
+- Interest is charged each year on the balance at the start of that year, and is an expense (reducing profit).
+- The principal is repaid in equal yearly instalments at the end of each year, starting in the start year. Each repayment reduces cash and debt.
+- The effect ends after `term_years` years. Interest rates are fixed for the whole term.
+- Only debt created by a loan decision carries interest in the model. The company's existing starting debt is unchanged and carries no interest.
