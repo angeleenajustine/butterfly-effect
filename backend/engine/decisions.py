@@ -64,3 +64,24 @@ def marketing_effect(decision: Decision, year: int) -> Effect:
     extra_revenue = p["additional_revenue"] * (1 + growth) ** years_since_start
 
     return Effect(revenue=extra_revenue, expenses=p["annual_spend"])
+
+@register("loan")
+def loan_effect(decision: Decision, year: int) -> Effect:
+    p = decision.params
+    years_since_start = year - decision.year
+    term = p["term_years"]
+
+    if years_since_start < 0 or years_since_start >= term:
+        return Effect()
+
+    principal = p["principal"]
+    repayment = principal / term
+    opening_balance = principal - repayment * years_since_start
+    interest = opening_balance * p["interest_rate"]
+    proceeds = principal if years_since_start == 0 else 0.0
+
+    return Effect(
+        expenses=interest,
+        cash=proceeds - repayment,
+        debt=proceeds - repayment,
+    )
