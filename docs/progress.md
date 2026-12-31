@@ -29,3 +29,8 @@
 - Added the marketing decision with a duration limit, tested against hand calculations.
 - Marketing uplift is a fixed dollar amount for now; percentage uplift logged as a future issue.
 - Next: session 10, loan decision.
+
+## Session 10
+- Added the loan decision (proceeds, interest on opening balance, equal principal repayments), tested against hand calculations.
+- All three v1.0 decision types now exist but are not yet connected to simulate().
+- Next: session 11, wire decisions into simulate(), update docs, tag v0.2.0.
