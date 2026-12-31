@@ -108,3 +108,50 @@ def test_marketing_runs_indefinitely_without_duration():
     d = Decision("marketing", 2026, {"annual_spend": 10, "additional_revenue": 50})
     assert get_effect(d, 2040).revenue == pytest.approx(50)
     assert get_effect(d, 2040).expenses == pytest.approx(10)
+
+def test_loan_is_registered():
+    assert "loan" in DECISION_REGISTRY
+
+
+def test_loan_has_no_effect_before_start_year():
+    d = Decision("loan", 2026, {"principal": 100, "interest_rate": 0.05, "term_years": 2})
+    assert get_effect(d, 2025) == Effect()
+
+
+def test_loan_matches_hand_calculation():
+    d = Decision("loan", 2026, {
+        "principal": 200_000,
+        "interest_rate": 0.05,
+        "term_years": 4,
+    })
+
+    # 2026 (start year: proceeds in, first repayment out)
+    e = get_effect(d, 2026)
+    assert e.expenses == pytest.approx(10_000)
+    assert e.cash == pytest.approx(150_000)
+    assert e.debt == pytest.approx(150_000)
+
+    # 2027
+    e = get_effect(d, 2027)
+    assert e.expenses == pytest.approx(7_500)
+    assert e.cash == pytest.approx(-50_000)
+    assert e.debt == pytest.approx(-50_000)
+
+    # 2029 (final year)
+    e = get_effect(d, 2029)
+    assert e.expenses == pytest.approx(2_500)
+    assert e.cash == pytest.approx(-50_000)
+    assert e.debt == pytest.approx(-50_000)
+
+
+def test_loan_has_no_effect_after_term():
+    d = Decision("loan", 2026, {"principal": 200_000, "interest_rate": 0.05, "term_years": 4})
+    assert get_effect(d, 2030) == Effect()
+    assert get_effect(d, 2035) == Effect()
+
+
+def test_loan_cash_and_debt_net_to_zero_over_term():
+    d = Decision("loan", 2026, {"principal": 200_000, "interest_rate": 0.05, "term_years": 4})
+    effects = [get_effect(d, y) for y in range(2026, 2031)]
+    assert sum(e.cash for e in effects) == pytest.approx(0)
+    assert sum(e.debt for e in effects) == pytest.approx(0)
