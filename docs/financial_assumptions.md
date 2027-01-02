@@ -18,3 +18,7 @@ Cash is allowed to go negative. The model does not simulate insolvency or automa
 - The principal is repaid in equal yearly instalments at the end of each year, starting in the start year. Each repayment reduces cash and debt.
 - The effect ends after `term_years` years. Interest rates are fixed for the whole term.
 - Only debt created by a loan decision carries interest in the model. The company's existing starting debt is unchanged and carries no interest.
+
+## How decisions combine with the forecast
+- Decision effects are added to the baseline and do not compound with baseline growth.
+- Decisions must start after the company's start year.

@@ -34,3 +34,9 @@
 - Added the loan decision (proceeds, interest on opening balance, equal principal repayments), tested against hand calculations.
 - All three v1.0 decision types now exist but are not yet connected to simulate().
 - Next: session 11, wire decisions into simulate(), update docs, tag v0.2.0.
+
+## Session 11
+- Connected decisions to simulate(). Effects are added to the baseline and do not compound with it.
+- Decisions dated on or before the company's start year now raise an error.
+- Finding: expanding in 2026 raises Northstar's 2030 cash by $464,677, from $6,373,169 to $6,837,846.
+- Next: session 12, Timeline dataclass.

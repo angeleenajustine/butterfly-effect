@@ -1,22 +1,35 @@
 # Butterfly Effect
-![tests](https://github.com/angeleenajustine/butterfly-effect/actions/workflows/tests.yml/badge.svg)
+
+![tests](https://github.com/<your-username>/butterfly-effect/actions/workflows/tests.yml/badge.svg)
 
 A financial alternate-reality simulator: how might a company's financial future change if it made a different decision?
 
-**Status:** v0.1.0: deterministic 5-year forecast engine. Decisions, branching timelines and a web interface are planned.
+**Status:** v0.2.0: forecast engine with expand, marketing and loan decisions. Branching timelines and a web interface are planned.
 
 > Illustrative simulations on fictional companies. Not predictions.
 
 ## What it does today
 
-Given a company's starting revenue, expenses, cash and debt, plus growth assumptions, the engine forecasts revenue, expenses, profit and cash for each year.
+- Forecasts a company's revenue, expenses, profit, cash and debt year by year.
+- Applies business decisions to the forecast: expand the business, increase marketing, or take out a loan.
+- Combines several decisions in one forecast.
+
+## Example
+
+Northstar Apparel, a fictional company, with and without a $150,000 expansion in 2026. Results for 2030:
+
+| | No expansion | Expand in 2026 |
+|---|---|---|
+| Revenue | $3,526,387 | $3,753,633 |
+| Profit | $1,484,337 | $1,631,583 |
+| Cash | $6,373,169 | $6,837,846 |
 
 ## Run it
 
-Requires Python 3.13.
+Requires Python 3.13. Commands are for Windows PowerShell.
 
-```bash
-git clone https://github.com/angeleenajustine/butterfly-effect.git
+```powershell
+git clone https://github.com/<your-username>/butterfly-effect.git
 cd butterfly-effect
 py -3.13 -m venv .venv
 .venv\Scripts\activate
@@ -27,21 +40,23 @@ python -m backend.run_demo
 
 ## How the model works
 
-- Revenue(t+1) = Revenue(t) × (1 + revenue growth)
-- Expenses(t+1) = Expenses(t) × (1 + expense growth)
-- Profit = Revenue − Expenses
-- Cash(t+1) = Cash(t) + Profit
+- Baseline revenue and expenses each grow at a fixed yearly rate.
+- Decision effects are added on top of the baseline each year.
+- Profit = revenue − expenses
+- Cash = last year's cash + profit + decision cash flows (investments, loan proceeds, repayments)
 
-Starting facts (`Company`) are kept separate from assumptions about the future (`Assumptions`).
+Decisions are stored as data, and each type is one registered function, so adding a new type does not change the engine. Full rules are in [docs/financial_assumptions.md](docs/financial_assumptions.md).
 
 ## Current limitations
 
-- Cash is allowed to go negative. There is no insolvency or borrowing logic.
-- No taxes, investments, debt repayment or working capital yet.
+- Cash is allowed to go negative. There is no insolvency logic.
+- The company's starting debt carries no interest.
+- No taxes, depreciation or working capital.
 
 ## Roadmap
 
-- [ ] v0.2: decisions (expand, marketing, loan)
+- [x] v0.1: forecast engine
+- [x] v0.2: decisions (expand, marketing, loan)
 - [ ] v0.3: branching timelines and comparison
 - [ ] v0.4: FastAPI backend and SQLite storage
 - [ ] v0.5: React frontend
