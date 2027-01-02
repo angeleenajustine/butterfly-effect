@@ -29,7 +29,7 @@ Northstar Apparel, a fictional company, with and without a $150,000 expansion in
 Requires Python 3.13. Commands are for Windows PowerShell.
 
 ```powershell
-git clone https://github.com/<your-username>/butterfly-effect.git
+git clone https://github.com/angeleenajustine/butterfly-effect.git
 cd butterfly-effect
 py -3.13 -m venv .venv
 .venv\Scripts\activate
