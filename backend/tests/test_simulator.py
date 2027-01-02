@@ -1,6 +1,7 @@
 import pytest
 
 from backend.engine.simulator import Company, Assumptions, simulate
+from backend.engine.decisions import Decision
 
 def test_zero_growth_cash_accumulates_flat_profit():
     c = Company("Test", 2025, revenue=1000, expenses=600, cash=450, debt=0)
@@ -40,3 +41,38 @@ def test_losing_company_cash_falls_and_goes_negative():
 
     cash_values = [r.cash for r in results]
     assert cash_values == sorted(cash_values, reverse=True)
+
+BASE = Company("Test", 2025, revenue=1000, expenses=600, cash=450, debt=0)
+FLAT = Assumptions(revenue_growth=0, expense_growth=0, horizon_years=3)
+EXPAND = Decision("expand", 2027, {"initial_investment": 300, "annual_cost": 50, "additional_revenue": 100})
+LOAN = Decision("loan", 2026, {"principal": 200, "interest_rate": 0.10, "term_years": 2})
+
+
+def test_expand_changes_forecast():
+    results = simulate(BASE, FLAT, (EXPAND,))
+    # 2026: 450 + 400 baseline profit = 850
+    # 2027: 850 + (1100 - 650) - 300 investment = 1000
+    # 2028: 1000 + 450 = 1450
+    assert [r.cash for r in results] == pytest.approx([850, 1000, 1450])
+
+
+def test_loan_changes_cash_and_debt():
+    results = simulate(BASE, FLAT, (LOAN,))
+    # 2026: 450 + (400 - 20 interest) + 200 proceeds - 100 repayment = 930
+    # 2027: 930 + (400 - 10 interest) - 100 repayment = 1220
+    # 2028: 1220 + 400 = 1620 (loan fully repaid)
+    assert [r.cash for r in results] == pytest.approx([930, 1220, 1620])
+    assert [r.debt for r in results] == pytest.approx([100, 0, 0])
+
+
+def test_multiple_decisions_add_together():
+    results = simulate(BASE, FLAT, (EXPAND, LOAN))
+    # baseline 450 + 3 * 400 = 1650
+    # expand: 2 * (100 - 50) - 300 = -200; loan: -(20 + 10) interest = -30
+    assert results[-1].cash == pytest.approx(1420)
+
+
+def test_decision_before_forecast_raises():
+    early = Decision("expand", 2025, EXPAND.params)
+    with pytest.raises(ValueError):
+        simulate(BASE, FLAT, (early,))
